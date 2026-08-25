@@ -1,4 +1,4 @@
-import { To, KeyCode, Manipulator, KarabinerRules } from "./types";
+import { KarabinerRules, KeyCode, Manipulator, To } from "./types";
 
 /**
  * Custom way to describe a command in a layer
@@ -169,13 +169,44 @@ export function open(...what: string[]): LayerCommand {
 /**
  * Shortcut for "open" shell command for raycast deeplink
  */
-export function openRaycast(...what: string[]): LayerCommand {
+export function raycast(...what: string[]): LayerCommand {
   return {
     to: what.map((w) => ({
       shell_command: `open -g ${w}`,
     })),
     description: `Open ${what.join(" & ")}`,
   };
+}
+
+export function run(command: string): LayerCommand {
+  return {
+    to: [
+      {
+        shell_command: command,
+      },
+    ],
+    description: `Run command: ${command}`,
+  };
+}
+
+export function runMany(delay: number, ...what: string[]): LayerCommand {
+  return {
+    to: [
+      {
+        shell_command: what
+          .join(` && sleep ${delay/1000} && `),
+      },
+    ],
+    description: `Open ${what.join(" & ")}`,
+  };
+}
+
+export function runRaycast(deeplink: string): string {
+  return `open -g ${deeplink}`
+} 
+
+export function openApp(appName: string): string {
+  return `open -a '${appName}.app'`
 }
 
 /**
@@ -200,20 +231,6 @@ export function shell(
       shell_command: command.trim(),
     })),
     description: commands.join(" && "),
-  };
-}
-
-/**
- * Shortcut for managing window sizing with Rectangle
- */
-export function rectangle(name: string): LayerCommand {
-  return {
-    to: [
-      {
-        shell_command: `open -g rectangle://execute-action?name=${name}`,
-      },
-    ],
-    description: `Window: ${name}`,
   };
 }
 
