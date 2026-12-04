@@ -1,25 +1,42 @@
 import { KarabinerRules } from "./types";
 
 export const customRules: KarabinerRules[] = [
+  // Define the Hyper key itself
   {
-    description: "Map [ to left arrow and ] to right arrow only in PowerPoint and Preview",
+    description: "Hyper Key (⌃⌥⇧⌘)",
     manipulators: [
       {
-        type: "basic",
+        // description: "Function -> Hyper Key",
+        description: "Function -> Hyper Key",
         from: {
-          key_code: "open_bracket",
+          // key_code: "keyboard_fn",
+          apple_vendor_top_case_key_code: "keyboard_fn",
+          modifiers: {
+            optional: ["any"],
+          },
         },
         to: [
           {
-            key_code: "left_arrow",
+            set_variable: {
+              name: "hyper",
+              value: 1,
+            },
           },
         ],
-        conditions: [
+        to_after_key_up: [
           {
-            type: "frontmost_application_if",
-            bundle_identifiers: ["^com\\.microsoft\\.Powerpoint$", "^com\\.apple\\.Preview$"],
+            set_variable: {
+              name: "hyper",
+              value: 0,
+            },
           },
         ],
+        to_if_alone: [
+          {
+            key_code: "fn",
+          },
+        ],
+        type: "basic",
       },
     ],
   },
@@ -56,65 +73,40 @@ export const customRules: KarabinerRules[] = [
       },
     ],
   },
-  // {
-  //   description: "Map WASD to arrow keys in PowerPoint and Preview",
-  //   manipulators: [
-  //     {
-  //       type: "basic",
-  //       from: { key_code: "w" },
-  //       to: [{ key_code: "up_arrow" }],
-  //       conditions: [
-  //         {
-  //           type: "frontmost_application_if",
-  //           bundle_identifiers: [
-  //             "^com\\.microsoft\\.Powerpoint$",
-  //             "^com\\.apple\\.Preview$"
-  //           ],
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       type: "basic",
-  //       from: { key_code: "a" },
-  //       to: [{ key_code: "left_arrow" }],
-  //       conditions: [
-  //         {
-  //           type: "frontmost_application_if",
-  //           bundle_identifiers: [
-  //             "^com\\.microsoft\\.Powerpoint$",
-  //             "^com\\.apple\\.Preview$"
-  //           ],
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       type: "basic",
-  //       from: { key_code: "s" },
-  //       to: [{ key_code: "down_arrow" }],
-  //       conditions: [
-  //         {
-  //           type: "frontmost_application_if",
-  //           bundle_identifiers: [
-  //             "^com\\.microsoft\\.Powerpoint$",
-  //             "^com\\.apple\\.Preview$"
-  //           ],
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       type: "basic",
-  //       from: { key_code: "d" },
-  //       to: [{ key_code: "right_arrow" }],
-  //       conditions: [
-  //         {
-  //           type: "frontmost_application_if",
-  //           bundle_identifiers: [
-  //             "^com\\.microsoft\\.Powerpoint$",
-  //             "^com\\.apple\\.Preview$"
-  //           ],
-  //         },
-  //       ],
-  //     },
-  //   ],
-  // },
+  {
+    description: "Right Command -> Hyper Key",
+    manipulators: [
+      {
+        description: "Right Command -> Hyper Key",
+        from: {
+          key_code: "right_command",
+          modifiers: {
+            optional: ["any"],
+          },
+        },
+        to: [
+          {
+            set_variable: {
+              name: "hyper",
+              value: 1,
+            },
+          },
+        ],
+        to_after_key_up: [
+          {
+            set_variable: {
+              name: "hyper",
+              value: 0,
+            },
+          },
+        ],
+        to_if_alone: [
+          {
+            key_code: "right_command", // Acts as normal Command key when pressed alone
+          },
+        ],
+        type: "basic",
+      },
+    ],
+  },
 ];
